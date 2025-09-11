@@ -1,1 +1,322 @@
-<h1>My world</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krake Diamond and UC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #E0E0E0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- Header -->
+    <header class="text-center mb-12">
+        <h1 class="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-500 mb-2">
+            Krake Diamond and UC
+        </h1>
+        <p class="text-lg text-gray-400">Your one-stop shop for in-game currency</p>
+    </header>
+
+    <!-- Games Section -->
+    <section class="max-w-6xl mx-auto mb-12">
+        <h2 class="text-3xl font-semibold text-center mb-6">Select Your Game</h2>
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+            <!-- Mobile Legends Card -->
+            <div class="game-card bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 w-full sm:w-1/2 cursor-pointer border-2 border-transparent hover:border-teal-400" data-game="mobile-legends">
+                <img src="https://placehold.co/400x200/2a2a2a/f5f5f5?text=Mobile+Legends" alt="Mobile Legends" class="w-full rounded-xl mb-4">
+                <h3 class="text-xl font-bold text-center">Mobile Legends: Bang Bang</h3>
+                <p class="text-center text-sm text-gray-400 mt-2">Diamonds</p>
+            </div>
+            <!-- PUBG Card -->
+            <div class="game-card bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 w-full sm:w-1/2 cursor-pointer border-2 border-transparent hover:border-purple-400" data-game="pubg">
+                <img src="https://placehold.co/400x200/2a2a2a/f5f5f5?text=PUBG+Mobile" alt="PUBG Mobile" class="w-full rounded-xl mb-4">
+                <h3 class="text-xl font-bold text-center">PUBG Mobile</h3>
+                <p class="text-center text-sm text-gray-400 mt-2">UC (Unknown Cash)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop-section" class="max-w-6xl mx-auto" style="display: none;">
+        <div class="bg-gray-800 p-6 sm:p-10 rounded-2xl shadow-xl">
+            <h2 id="shop-title" class="text-3xl font-semibold text-center mb-8"></h2>
+
+            <div class="mb-8">
+                <label for="game-id" class="block text-gray-300 mb-2 font-medium">Enter Your Game ID</label>
+                <input type="text" id="game-id" class="w-full p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="e.g., 12345678">
+            </div>
+
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Product cards will be injected here by JavaScript -->
+            </div>
+
+            <div id="status-message" class="mt-8 text-center text-lg font-medium"></div>
+
+        </div>
+    </section>
+
+Krake(G12-002) ခရိတ်!!, [9/10/2025 7:44 PM]
+<!-- Payment Selection Modal -->
+    <div id="payment-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm w-full transform transition-transform duration-300 scale-95">
+            <div class="text-center">
+                <h3 class="mt-4 text-2xl font-bold leading-6 text-white mb-4">ငွေပေးချေမှုနည်းလမ်း ရွေးပါ</h3>
+                <p class="text-sm text-gray-300">ကျေးဇူးပြု၍ ငွေပေးချေမှုအတွက် KPay (သို့) WavePay ကို ရွေးချယ်ပါ</p>
+                <div class="mt-5 flex justify-center gap-4">
+                    <button id="kpay-btn" class="w-1/2 px-4 py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition-colors">
+                        KPay
+                    </button>
+                    <button id="wavepay-btn" class="w-1/2 px-4 py-3 bg-yellow-500 text-white font-bold rounded-lg hover:bg-yellow-600 transition-colors">
+                        WavePay
+                    </button>
+                </div>
+                <button id="close-payment-modal-btn" type="button" class="mt-4 w-full rounded-md border border-gray-600 px-4 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 focus:outline-none">
+                    ပိတ်မည်
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Confirmation Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm w-full transform transition-transform duration-300 scale-95">
+            <div class="text-center" id="modal-content">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Successful Message Modal -->
+    <div id="success-message-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm w-full transform transition-transform duration-300 scale-95">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-500 mb-4">
+                    <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="mt-2 text-2xl font-bold leading-6 text-white">ငွေပေးချေမှုအောင်မြင်ပါသည်</h3>
+                <p class="mt-2 text-sm text-gray-300">ခေတ္တခနစောင့်ပေးပါ</p>
+                <div class="mt-5 sm:mt-6">
+                    <button id="close-success-message-btn" type="button" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:text-sm">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+Krake(G12-002) ခရိတ်!!, [9/10/2025 7:44 PM]
+<script>
+        // Data for the different game packages
+        const gamesData = {
+            'mobile-legends': {
+                title: 'Mobile Legends: Diamonds Top-Up',
+                currency: 'Diamonds',
+                products: [
+                    { amount: 80, price: 'Rs. 1000' },
+                    { amount: 160, price: 'Rs. 4400' },
+                    { amount: 240, price: 'Rs. 5600' },
+                    { amount: 480, price: 'Rs. 12,200' },
+                    { amount: 880, price: 'Rs. 24,000' },
+                    { amount: 1760, price: 'Rs. 4,000' }
+                ]
+            },
+            'pubg': {
+                title: 'PUBG Mobile: UC Top-Up',
+                currency: 'UC',
+                products: [
+                    { amount: 60, price: 'Rs. 4,300' },
+                    { amount: 300, price: 'Rs. 36,000' },
+                    { amount: 600, price: 'Rs. 6,0000' },
+                    { amount: 1500, price: 'Rs. 13,0000' },
+                    { amount: 3000, price: 'Rs. 262,000' },
+                    { amount: 6000, price: 'Rs. 312,000' }
+                ]
+            }
+        };
+
+        const gameCards = document.querySelectorAll('.game-card');
+        const shopSection = document.getElementById('shop-section');
+        const shopTitle = document.getElementById('shop-title');
+        const productList = document.getElementById('product-list');
+        const statusMessage = document.getElementById('status-message');
+        const gameIdInput = document.getElementById('game-id');
+        const paymentModal = document.getElementById('payment-modal');
+        const successModal = document.getElementById('success-modal');
+        const successMessageModal = document.getElementById('success-message-modal');
+        const modalContent = document.getElementById('modal-content');
+        const kpayBtn = document.getElementById('kpay-btn');
+        const wavepayBtn = document.getElementById('wavepay-btn');
+        const closePaymentModalBtn = document.getElementById('close-payment-modal-btn');
+        const closeSuccessMessageBtn = document.getElementById('close-success-message-btn');
+
+
+        let selectedProduct = null;
+        let redeemCode = null;
+
+        // Handles the click on a game card
+        gameCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const game = card.dataset.game;
+                renderProducts(gamesData[game]);
+                shopSection.style.display = 'block';
+                // Smooth scroll to the shop section
+                shopSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Renders the product cards for the selected game
+        function renderProducts(gameData) {
+            shopTitle.textContent = gameData.title;
+            productList.innerHTML = ''; // Clear previous products
+
+            // Determine the icon based on the currency
+            const icon = gameData.currency === 'UC' ? 'UC' : '💎';
+
+Krake(G12-002) ခရိတ်!!, [9/10/2025 7:44 PM]
+gameData.products.forEach(product => {
+                const card = document.createElement('div');
+                card.classList.add('bg-gray-700', 'p-6', 'rounded-xl', 'shadow-md', 'flex', 'flex-col', 'items-center', 'text-center', 'transform', 'hover:scale-105', 'transition', 'duration-300', 'cursor-pointer');
+                card.innerHTML = `
+                    <div class="bg-gray-600 w-20 h-20 rounded-full flex items-center justify-center mb-4">
+                         <span class="text-4xl font-bold">${icon}</span>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white">${product.amount} ${gameData.currency}</h4>
+                    <p class="text-lg font-semibold text-green-400 mt-2">${product.price}</p>
+                    <button class="buy-btn mt-4 px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 w-full"
+                        data-amount="${product.amount}" data-currency="${gameData.currency}" data-price="${product.price}">
+                        Buy Now
+                    </button>
+                `;
+                productList.appendChild(card);
+            });
+
+            // Add event listeners to the new "Buy Now" buttons
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const gameId = gameIdInput.value.trim();
+                    if (gameId === '') {
+                        statusMessage.textContent = 'Please enter your Game ID before buying.';
+                        statusMessage.classList.remove('text-green-400');
+                        statusMessage.classList.add('text-red-400');
+                        return;
+                    }
+                    statusMessage.textContent = ''; // Clear any previous error messages
+                    selectedProduct = btn.dataset;
+                    paymentModal.classList.remove('hidden');
+                });
+            });
+        }
+
+        // Handles the payment method selection (KPay or WavePay)
+        kpayBtn.addEventListener('click', () => showConfirmation('KPay'));
+        wavepayBtn.addEventListener('click', () => showConfirmation('WavePay'));
+
+        function showConfirmation(paymentMethod) {
+            paymentModal.classList.add('hidden');
+            const { amount, currency, price } = selectedProduct;
+            const gameId = gameIdInput.value.trim();
+
+            // Generate a random 6-digit redeem code
+            redeemCode = Math.floor(100000 + Math.random() * 900000);
+
+Krake(G12-002) ခရိတ်!!, [9/10/2025 7:44 PM]
+modalContent.innerHTML = `
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-500">
+                    <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="mt-4 text-2xl font-bold leading-6 text-white">ငွေပေးချေရန်</h3>
+                <div class="mt-4 text-left p-4 bg-gray-700 rounded-lg">
+                    <p class="text-sm text-gray-300 mb-2">
+                        <strong>${paymentMethod}</strong> ဖြင့် ငွေလွှဲပေးပါ
+                    </p>
+                    <p class="text-2xl font-bold text-green-400">
+                        09420142784
+                    </p>
+                    <p class="text-sm text-gray-300 mt-2">
+                        (${amount} ${currency} အတွက် ${price})
+                    </p>
+                    <hr class="my-4 border-gray-600">
+                    <p class="text-sm text-gray-300">
+                       ငွေလွှဲ Note တွင် ဒီကုတ်လေးထည့်ပေးပါ
+                    </p>
+                    <p class="text-2xl font-bold text-blue-400 mt-2">${redeemCode}</p>
+                </div>
+                <div class="mt-5 sm:mt-6">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="transfer-confirm" class="form-checkbox h-5 w-5 text-blue-600 rounded-md bg-gray-600 border-gray-500 focus:ring-blue-500">
+                        <span class="text-white">ငွေလွှဲပြီးကြောင်း အတည်ပြုရန်</span>
+                    </label>
+                </div>
+                <div class="mt-5 sm:mt-6">
+                    <button id="close-success-modal-btn" type="button" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:text-sm">
+                        ပြီးပါပြီ
+                    </button>
+                </div>
+                <div id="transfer-error-message" class="mt-4 text-red-400 font-medium"></div>
+            `;
+            successModal.classList.remove('hidden');
+
+            document.getElementById('close-success-modal-btn').addEventListener('click', () => {
+                const transferConfirm = document.getElementById('transfer-confirm');
+                const errorMessage = document.getElementById('transfer-error-message');
+
+                if (transferConfirm.checked) {
+                    successModal.classList.add('hidden');
+                    successMessageModal.classList.remove('hidden');
+                } else {
+                    errorMessage.textContent = 'ငွေလွှဲပြီးကြောင်း အရင်အတည်ပြုပေးပါ';
+                }
+            });
+        }
+
+        // Close the payment modal
+        closePaymentModalBtn.addEventListener('click', () => {
+            paymentModal.classList.add('hidden');
+        });
+
+        // Close the success message modal
+        closeSuccessMessageBtn.addEventListener('click', () => {
+            successMessageModal.classList.add('hidden');
+            statusMessage.textContent = 'ငွေပေးချေမှုအောင်မြင်ပါသည် ခေတ္တခနစောင့်ပါ';
+            statusMessage.classList.remove('text-red-400');
+            statusMessage.classList.add('text-green-400');
+        });
+
+        // Hide the modal when clicking outside of it
+        paymentModal.addEventListener('click', (e) => {
+            if (e.target === paymentModal) {
+                paymentModal.classList.add('hidden');
+            }
+        });
+
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal && e.target.id === 'success-modal') {
+                successModal.classList.add('hidden');
+            }
+        });
+
+Krake(G12-002) ခရိတ်!!, [9/10/2025 7:44 PM]
+successMessageModal.addEventListener('click', (e) => {
+            if (e.target === successMessageModal && e.target.id === 'success-message-modal') {
+                successMessageModal.classList.add('hidden');
+                statusMessage.textContent = 'ငွေပေးချေမှုအောင်မြင်ပါသည် ခေတ္တခနစောင့်ပါ';
+                statusMessage.classList.remove('text-red-400');
+                statusMessage.classList.add('text-green-400');
+            }
+        });
+
+    </script>
+</body>
+</html>
